@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Orders{% endblock %}
+{% block page_title %}Orders{% endblock %}
+
+{% block content %}
+<div class="dash-filter-bar">
+  <a href="{% url 'dashboard:order_list' %}" class="{% if not status_filter %}active{% endif %}">All</a>
+  {% for value, label in status_choices %}
+    <a href="?status={{ value }}" class="{% if status_filter == value %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="dash-panel">
+  {% if orders %}
+  <table class="dash-table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Payment Method</th><th>Status</th><th>Total</th><th>Placed</th><th></th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td>#{{ order.pk }}</td>
+        <td>{{ order.full_name }}</td>
+        <td>{{ order.payment_method.name|default:"—" }}</td>
+        <td><span class="dash-pill pill-{{ order.status }}">{{ order.get_status_display }}</span></td>
+        <td>${{ order.total }}</td>
+        <td>{{ order.created_at|date:"M j, Y" }}</td>
+        <td><a href="{% url 'dashboard:order_detail' order.pk %}" class="dash-link">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="dash-empty">No orders match this filter.</p>
+  {% endif %}
+</div>
+{% endblock %}

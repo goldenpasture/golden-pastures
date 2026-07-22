@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Site Settings{% endblock %}
+{% block page_title %}Site Settings{% endblock %}
+
+{% block content %}
+<div class="dash-panel" style="max-width:640px;">
+  <form method="post" class="dash-form">
+    {% csrf_token %}
+
+    <h2 style="margin-top:0;">Announcement Bar</h2>
+    {% for field in form %}
+      {% if field.name == "announcement_enabled" or field.name == "free_shipping_enabled" %}
+        <div class="checkbox-row">{{ field }}<label for="{{ field.id_for_label }}" style="margin:0;">{{ field.label }}</label></div>
+      {% elif field.name == "free_shipping_threshold" %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+    {% endfor %}
+
+    <h2>Contact Info</h2>
+    {% for field in form %}
+      {% if field.name == "contact_email" or field.name == "contact_phone" or field.name == "contact_address" %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+    {% endfor %}
+
+    <h2>Page Content</h2>
+    {% for field in form %}
+      {% if field.name == "company_about" or field.name == "services_content" %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+    {% endfor %}
+
+    <div class="dash-form-actions">
+      <button type="submit" class="dash-btn dash-btn-primary">Save Settings</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

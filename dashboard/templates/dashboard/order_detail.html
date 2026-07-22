@@ -1,0 +1,55 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Order #{{ order.pk }}{% endblock %}
+{% block page_title %}Order #{{ order.pk }}{% endblock %}
+{% block page_actions %}<a href="{% url 'dashboard:order_list' %}" class="dash-btn dash-btn-outline">Back to Orders</a>{% endblock %}
+
+{% block content %}
+<div class="dash-panel">
+  <h2>Update Status</h2>
+  <p style="color:var(--dash-muted);font-size:13px;">
+    Set this manually once you've checked your PayPal / Cash App / Chime for the
+    payment. Choosing "Payment confirmed" or "Shipped" automatically emails the customer.
+  </p>
+  <form method="post" class="dash-form" style="max-width:360px;">
+    {% csrf_token %}
+    <label for="{{ form.status.id_for_label }}">Order Status</label>
+    {{ form.status }}
+    <div class="dash-form-actions">
+      <button type="submit" class="dash-btn dash-btn-primary">Update Status</button>
+    </div>
+  </form>
+</div>
+
+<div class="dash-panel">
+  <h2>Customer &amp; Delivery</h2>
+  <p><strong>{{ order.full_name }}</strong><br>
+  {{ order.email }} · {{ order.phone }}</p>
+  <p>{{ order.address_line1 }}{% if order.address_line2 %}, {{ order.address_line2 }}{% endif %}<br>
+  {{ order.city }}, {{ order.state }} {{ order.zip_code }}</p>
+  {% if order.delivery_notes %}<p><em>{{ order.delivery_notes }}</em></p>{% endif %}
+</div>
+
+<div class="dash-panel">
+  <h2>Items</h2>
+  <table class="dash-table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr></thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.unit_price }}</td>
+        <td>${{ item.line_total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p style="text-align:right;margin-top:16px;font-size:16px;"><strong>Total: ${{ order.total }}</strong></p>
+</div>
+
+<div class="dash-panel">
+  <h2>Payment</h2>
+  <p>Method: <strong>{{ order.payment_method.name|default:"—" }}</strong></p>
+  {% if order.payment_method %}<p>Handle: {{ order.payment_method.handle }}</p>{% endif %}
+</div>
+{% endblock %}

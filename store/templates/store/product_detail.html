@@ -1,0 +1,53 @@
+﻿{% extends "base.html" %}
+{% block title %}{{ product.name }} — Golden Pastures Beef{% endblock %}
+
+{% block content %}
+<section class="wrap product-detail">
+  <div class="product-detail-image">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <div class="product-image-placeholder large"></div>
+    {% endif %}
+  </div>
+  <div class="product-detail-info">
+    {% if product.category %}<p class="eyebrow">{{ product.category.name }}</p>{% endif %}
+    <h1>{{ product.name }}</h1>
+    <div class="price-row large">
+      {% if product.is_on_sale %}<span class="price-old">${{ product.compare_at_price }}</span>{% endif %}
+      <span class="price">${{ product.price }}</span>
+    </div>
+    <p class="product-description">{{ product.description|linebreaks }}</p>
+
+    {% if product.in_stock %}
+    <form action="{% url 'store:cart_add' product.id %}" method="post" class="add-to-cart-form">
+      {% csrf_token %}
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" value="1" min="1">
+      <button type="submit" class="btn btn-primary">Add to Cart</button>
+    </form>
+    {% else %}
+    <button class="btn btn-primary" disabled>Sold Out</button>
+    {% endif %}
+  </div>
+</section>
+
+{% if related %}
+<section class="wrap">
+  <h2 class="section-title">You Might Also Like</h2>
+  <div class="product-grid">
+    {% for p in related %}
+    <article class="product-card">
+      <a href="{{ p.get_absolute_url }}" class="product-image">
+        {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}<div class="product-image-placeholder"></div>{% endif %}
+      </a>
+      <div class="product-info">
+        <h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></h3>
+        <div class="price-row"><span class="price">${{ p.price }}</span></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

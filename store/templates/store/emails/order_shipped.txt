@@ -1,0 +1,12 @@
+Hi {{ order.full_name }},
+
+Your order #{{ order.pk }} is on its way!
+
+Shipping to:
+{{ order.address_line1 }}
+{% if order.address_line2 %}{{ order.address_line2 }}
+{% endif %}{{ order.city }}, {{ order.state }} {{ order.zip_code }}
+
+Thanks for ordering from Golden Pasture Beef - we hope you enjoy it.
+
+- Golden Pasture Beef

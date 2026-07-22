@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Categories{% endblock %}
+{% block page_title %}Categories{% endblock %}
+{% block page_actions %}<a href="{% url 'dashboard:category_create' %}" class="dash-btn dash-btn-primary">+ Add Category</a>{% endblock %}
+
+{% block content %}
+<div class="dash-panel">
+  {% if categories %}
+  <table class="dash-table">
+    <thead><tr><th>Name</th><th>Slug</th><th></th></tr></thead>
+    <tbody>
+      {% for category in categories %}
+      <tr>
+        <td>{{ category.name }}</td>
+        <td>{{ category.slug }}</td>
+        <td>
+          <a href="{% url 'dashboard:category_edit' category.pk %}" class="dash-link">Edit</a>
+          &nbsp;·&nbsp;
+          <a href="{% url 'dashboard:category_delete' category.pk %}" class="dash-link">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="dash-empty">No categories yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

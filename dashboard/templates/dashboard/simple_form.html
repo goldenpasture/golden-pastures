@@ -1,0 +1,25 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="dash-panel" style="max-width:560px;">
+  <form method="post" class="dash-form">
+    {% csrf_token %}
+    {% for field in form %}
+      {% if field.field.widget.input_type == "checkbox" %}
+        <div class="checkbox-row">{{ field }}<label for="{{ field.id_for_label }}" style="margin:0;">{{ field.label }}</label></div>
+      {% else %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+      {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+      {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    {% endfor %}
+
+    <div class="dash-form-actions">
+      <button type="submit" class="dash-btn dash-btn-primary">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

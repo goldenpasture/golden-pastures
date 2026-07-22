@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Products{% endblock %}
+{% block page_title %}Products{% endblock %}
+{% block page_actions %}
+  <a href="{% url 'dashboard:product_create' %}" class="dash-btn dash-btn-primary">+ Add Product</a>
+{% endblock %}
+
+{% block content %}
+<div class="dash-panel">
+  {% if products %}
+  <table class="dash-table">
+    <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>In Stock</th><th>Active</th><th></th></tr></thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td>{% if product.image %}<img src="{{ product.image.url }}" alt="">{% endif %}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category|default:"—" }}</td>
+        <td>${{ product.price }}</td>
+        <td><span class="dash-pill {% if product.in_stock %}pill-active{% else %}pill-inactive{% endif %}">{% if product.in_stock %}Yes{% else %}No{% endif %}</span></td>
+        <td><span class="dash-pill {% if product.is_active %}pill-active{% else %}pill-inactive{% endif %}">{% if product.is_active %}Live{% else %}Hidden{% endif %}</span></td>
+        <td>
+          <a href="{% url 'dashboard:product_edit' product.pk %}" class="dash-link">Edit</a>
+          &nbsp;·&nbsp;
+          <a href="{% url 'dashboard:product_delete' product.pk %}" class="dash-link">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="dash-empty">No products yet. <a href="{% url 'dashboard:product_create' %}" class="dash-link">Add your first product</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

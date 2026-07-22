@@ -1,0 +1,59 @@
+﻿{% extends "base.html" %}
+{% block title %}Checkout — Golden Pastures Beef{% endblock %}
+
+{% block content %}
+<section class="wrap checkout-page">
+  <h1>Checkout</h1>
+  <div class="checkout-grid">
+
+    <form method="post" class="checkout-form">
+      {% csrf_token %}
+
+      <h2 class="form-section-title">Delivery Details</h2>
+      <div class="form-row">{{ form.full_name }}</div>
+      <div class="form-row two-col">
+        <div>{{ form.email }}</div>
+        <div>{{ form.phone }}</div>
+      </div>
+      <div class="form-row">{{ form.address_line1 }}</div>
+      <div class="form-row">{{ form.address_line2 }}</div>
+      <div class="form-row three-col">
+        <div>{{ form.city }}</div>
+        <div>{{ form.state }}</div>
+        <div>{{ form.zip_code }}</div>
+      </div>
+      <div class="form-row">{{ form.delivery_notes }}</div>
+
+      <h2 class="form-section-title">Payment Method</h2>
+      <p class="muted-note">Select how you'd like to pay. You'll see the exact
+        details to send payment to on the next screen.</p>
+      <div class="payment-options">
+        {% for choice in form.payment_method %}
+          <label class="payment-option">
+            {{ choice.tag }}
+            <span>{{ choice.choice_label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+      {% if form.payment_method.errors %}<p class="field-error">Please choose a payment method.</p>{% endif %}
+
+      <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+    </form>
+
+    <aside class="order-summary">
+      <h2 class="form-section-title">Order Summary</h2>
+      {% for item in cart %}
+      <div class="summary-line">
+        <span>{{ item.quantity }} × {{ item.product.name }}</span>
+        <span>${{ item.line_total }}</span>
+      </div>
+      {% endfor %}
+      <div class="summary-line summary-total">
+        <span>Total</span>
+        <span>${{ cart.get_total_price }}</span>
+      </div>
+    </aside>
+
+  </div>
+</section>
+{% endblock %}

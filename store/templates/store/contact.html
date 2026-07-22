@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block title %}Info & Contact — Golden Pastures Beef{% endblock %}
+{% block content %}
+<section class="wrap contact-page">
+  <p class="eyebrow">Info &amp; Contact</p>
+  <h1>Get in Touch</h1>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <p>{{ settings_obj.contact_email }}</p>
+      {% if settings_obj.contact_phone %}<p>{{ settings_obj.contact_phone }}</p>{% endif %}
+      {% if settings_obj.contact_address %}<p>{{ settings_obj.contact_address|linebreaks }}</p>{% endif %}
+    </div>
+
+    <form method="post" class="contact-form">
+      {% csrf_token %}
+      <div class="form-row">{{ form.name }}</div>
+      <div class="form-row">{{ form.email }}</div>
+      <div class="form-row">{{ form.message }}</div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

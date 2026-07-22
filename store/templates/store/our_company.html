@@ -1,0 +1,9 @@
+﻿{% extends "base.html" %}
+{% block title %}Our Company — Golden Pastures Beef{% endblock %}
+{% block content %}
+<section class="wrap static-page">
+  <p class="eyebrow">Our Company</p>
+  <h1>About Golden Pastures Beef</h1>
+  <div class="static-page-body">{{ settings_obj.company_about|linebreaks }}</div>
+</section>
+{% endblock %}

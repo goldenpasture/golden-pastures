@@ -1,0 +1,34 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Messages{% endblock %}
+{% block page_title %}Contact Messages{% endblock %}
+
+{% block content %}
+<div class="dash-panel">
+  {% if contact_messages %}
+  {% for msg in contact_messages %}
+  <div style="border-bottom:1px solid var(--dash-border); padding:18px 0;">
+    <div style="display:flex; justify-content:space-between; align-items:start;">
+      <div>
+        <strong>{{ msg.name }}</strong> &lt;{{ msg.email }}&gt;
+        <p style="color:var(--dash-muted); font-size:12px; margin:2px 0 10px;">{{ msg.created_at|date:"M j, Y g:i A" }}</p>
+        <p style="margin:0;">{{ msg.message|linebreaks }}</p>
+      </div>
+      <div style="white-space:nowrap; margin-left:16px;">
+        <span class="dash-pill {% if msg.is_resolved %}pill-active{% else %}pill-inactive{% endif %}">
+          {% if msg.is_resolved %}Resolved{% else %}Unread{% endif %}
+        </span>
+        <form action="{% url 'dashboard:contact_mark_resolved' msg.pk %}" method="post" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="dash-btn dash-btn-outline dash-btn-small" style="margin-top:8px;">
+            {% if msg.is_resolved %}Mark Unread{% else %}Mark Resolved{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p class="dash-empty">No messages yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

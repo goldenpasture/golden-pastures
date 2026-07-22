@@ -1,0 +1,26 @@
+Hi {{ order.full_name }},
+
+Thank you for your order from Golden Pasture Beef. Here's a summary:
+
+{% for item in order.items.all %}{{ item.quantity }} x {{ item.product_name }} - ${{ item.line_total }}
+{% endfor %}
+Subtotal: ${{ order.subtotal }}
+Total: ${{ order.total }}
+
+Payment method: {{ order.payment_method.name }}
+Send to: {{ order.payment_method.handle }}
+{% if order.payment_method.instructions %}{{ order.payment_method.instructions }}{% endif %}
+
+Your order is currently AWAITING PAYMENT CONFIRMATION. Once we confirm your
+payment has arrived, we'll email you again, then a final email will go out
+the moment your order ships.
+
+Shipping to:
+{{ order.full_name }}
+{{ order.address_line1 }}
+{% if order.address_line2 %}{{ order.address_line2 }}
+{% endif %}{{ order.city }}, {{ order.state }} {{ order.zip_code }}
+
+Questions? Just reply to this email.
+
+- Golden Pasture Beef

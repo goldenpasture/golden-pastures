@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+{% block title %}Order Confirmed — Golden Pastures Beef{% endblock %}
+
+{% block content %}
+<section class="wrap confirmation-page">
+  <p class="eyebrow">Order #{{ order.pk }}</p>
+  <h1>Thank you, {{ order.full_name }}.</h1>
+  <p class="confirmation-lead">Your order has been received and is awaiting payment confirmation.</p>
+
+  <div class="payment-instructions">
+    <h2>Complete your payment</h2>
+    <p>Send <strong>${{ order.total }}</strong> via <strong>{{ order.payment_method.name }}</strong> to:</p>
+    <p class="payment-handle">{{ order.payment_method.handle }}</p>
+    {% if order.payment_method.instructions %}
+      <p class="muted-note">{{ order.payment_method.instructions }}</p>
+    {% endif %}
+    <p class="muted-note">Once we confirm your payment has arrived, we'll email
+      you at {{ order.email }} and begin preparing your order for shipping.</p>
+  </div>
+
+  <div class="order-recap">
+    <h2>Order Summary</h2>
+    {% for item in order.items.all %}
+    <div class="summary-line">
+      <span>{{ item.quantity }} × {{ item.product_name }}</span>
+      <span>${{ item.line_total }}</span>
+    </div>
+    {% endfor %}
+    <div class="summary-line summary-total">
+      <span>Total</span>
+      <span>${{ order.total }}</span>
+    </div>
+  </div>
+
+  <a href="{% url 'store:home' %}" class="btn btn-outline">Continue Shopping</a>
+</section>
+{% endblock %}

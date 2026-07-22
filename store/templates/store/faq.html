@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block title %}FAQ — Golden Pastures Beef{% endblock %}
+{% block content %}
+<section class="wrap static-page">
+  <p class="eyebrow">FAQ</p>
+  <h1>Frequently Asked Questions</h1>
+  <div class="faq-list">
+    {% for item in faqs %}
+    <div class="faq-item">
+      <h3>{{ item.question }}</h3>
+      <p>{{ item.answer|linebreaks }}</p>
+    </div>
+    {% empty %}
+    <p class="empty-note">No FAQs added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

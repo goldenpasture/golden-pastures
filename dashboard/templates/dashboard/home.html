@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Store Dashboard{% endblock %}
+
+{% block content %}
+<div class="dash-stats">
+  <div class="dash-stat-card">
+    <div class="stat-value">{{ product_count }}</div>
+    <div class="stat-label">Products</div>
+  </div>
+  <div class="dash-stat-card">
+    <div class="stat-value">{{ awaiting_count }}</div>
+    <div class="stat-label">Orders awaiting payment</div>
+  </div>
+  <div class="dash-stat-card">
+    <div class="stat-value">{{ unread_messages }}</div>
+    <div class="stat-label">Unread contact messages</div>
+  </div>
+</div>
+
+<div class="dash-panel">
+  <h2>Recent Orders</h2>
+  {% if recent_orders %}
+  <table class="dash-table">
+    <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td>#{{ order.pk }}</td>
+        <td>{{ order.full_name }}</td>
+        <td><span class="dash-pill pill-{{ order.status }}">{{ order.get_status_display }}</span></td>
+        <td>${{ order.total }}</td>
+        <td><a href="{% url 'dashboard:order_detail' order.pk %}" class="dash-link">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="dash-empty">No orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

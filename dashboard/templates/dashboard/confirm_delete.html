@@ -1,0 +1,14 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete {{ type_name }}{% endblock %}
+{% block page_title %}Delete {{ type_name }}{% endblock %}
+
+{% block content %}
+<div class="dash-panel" style="max-width:500px;">
+  <p>Are you sure you want to delete <strong>{{ object }}</strong>? This cannot be undone.</p>
+  <form method="post" class="dash-form-actions">
+    {% csrf_token %}
+    <button type="submit" class="dash-btn dash-btn-danger">Yes, Delete</button>
+    <a href="javascript:history.back()" class="dash-btn dash-btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

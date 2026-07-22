@@ -1,0 +1,10 @@
+Hi {{ order.full_name }},
+
+Good news - we've confirmed your payment for order #{{ order.pk }}. Your
+beef is being packed and prepared for shipping now.
+
+Total paid: ${{ order.total }}
+
+We'll send one more email the moment your order ships.
+
+- Golden Pasture Beef

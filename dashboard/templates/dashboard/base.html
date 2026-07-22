@@ -1,0 +1,99 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Dashboard{% endblock %} — Golden Pastures Beef</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+</head>
+<body class="dashboard-body">
+
+<div class="dash-mobile-topbar">
+  <button class="hamburger-btn" id="dashHamburgerBtn" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <img src="{% static 'store/img/logo.png' %}" alt="Golden Pastures Beef Admin" class="dash-brand-logo">
+</div>
+<div class="dash-sidebar-overlay" id="dashSidebarOverlay"></div>
+
+<div class="dash-layout">
+
+  <aside class="dash-sidebar" id="dashSidebar">
+    <button class="dash-sidebar-close" id="dashSidebarClose" aria-label="Close menu">&times;</button>
+    <img src="{% static 'store/img/logo.png' %}" alt="Golden Pastures Beef" class="dash-brand-logo">
+    <span class="dash-brand-sub">ADMIN DASHBOARD</span>
+
+    <nav class="dash-nav">
+      <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+        Overview
+      </a>
+
+      <span class="dash-nav-section">Catalog</span>
+      <a href="{% url 'dashboard:product_list' %}" class="{% if 'product' in request.resolver_match.url_name %}active{% endif %}">Products</a>
+      <a href="{% url 'dashboard:category_list' %}" class="{% if 'category' in request.resolver_match.url_name %}active{% endif %}">Categories</a>
+
+      <span class="dash-nav-section">Sales</span>
+      <a href="{% url 'dashboard:order_list' %}" class="{% if 'order' in request.resolver_match.url_name %}active{% endif %}">Orders</a>
+      <a href="{% url 'dashboard:payment_method_list' %}" class="{% if 'payment_method' in request.resolver_match.url_name %}active{% endif %}">Payment Methods</a>
+
+      <span class="dash-nav-section">Storefront Content</span>
+      <a href="{% url 'dashboard:announcement_list' %}" class="{% if 'announcement' in request.resolver_match.url_name %}active{% endif %}">Announcement Bar</a>
+      <a href="{% url 'dashboard:faq_list' %}" class="{% if 'faq' in request.resolver_match.url_name %}active{% endif %}">FAQ</a>
+      <a href="{% url 'dashboard:site_settings' %}" class="{% if 'settings' in request.resolver_match.url_name %}active{% endif %}">Site Settings</a>
+
+      <span class="dash-nav-section">Support</span>
+      <a href="{% url 'dashboard:contact_inbox' %}" class="{% if 'contact' in request.resolver_match.url_name %}active{% endif %}">
+        Messages
+        {% if unread_messages %}<span class="badge-count">{{ unread_messages }}</span>{% endif %}
+      </a>
+    </nav>
+
+    <div class="dash-sidebar-footer">
+      <a href="{% url 'store:home' %}" target="_blank" class="dash-view-site-link">View live site &rarr;</a>
+      <div class="dash-user-row">
+        <span>Logged in as <strong>{{ request.user.username }}</strong></span>
+        <form action="{% url 'dashboard:logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="dash-logout-btn">Log out</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+      <div class="dash-topbar-actions">{% block page_actions %}{% endblock %}</div>
+    </div>
+
+    {% if messages %}
+    <div class="dash-messages">
+      {% for message in messages %}
+        <div class="dash-message {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+<script>
+(function () {
+  var openBtn = document.getElementById("dashHamburgerBtn");
+  var closeBtn = document.getElementById("dashSidebarClose");
+  var overlay = document.getElementById("dashSidebarOverlay");
+  var sidebar = document.getElementById("dashSidebar");
+  if (!openBtn) return;
+  function openNav() { sidebar.classList.add("open"); overlay.classList.add("open"); }
+  function closeNav() { sidebar.classList.remove("open"); overlay.classList.remove("open"); }
+  openBtn.addEventListener("click", openNav);
+  closeBtn.addEventListener("click", closeNav);
+  overlay.addEventListener("click", closeNav);
+})();
+</script>
+</body>
+</html>
