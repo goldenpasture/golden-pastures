@@ -58,7 +58,7 @@ class Migration(migrations.Migration):
                 ('announcement_enabled', models.BooleanField(default=True, help_text='Master on/off switch for the scrolling bar above the nav.')),
                 ('free_shipping_enabled', models.BooleanField(default=True)),
                 ('free_shipping_threshold', models.DecimalField(decimal_places=2, default=Decimal('175.00'), max_digits=8)),
-                ('contact_email', models.EmailField(default='orders@goldenpasturebeef.com', max_length=254)),
+                ('contact_email', models.EmailField(default='goldenpasturesbeef@gmail.com', max_length=254)),
                 ('contact_phone', models.CharField(blank=True, max_length=40)),
                 ('contact_address', models.TextField(blank=True)),
                 ('company_about', models.TextField(blank=True, default='Golden Pasture Beef raises cattle on open pasture and delivers clean, honest beef straight to your door.', help_text="Shown on the 'Our Company' page.")),

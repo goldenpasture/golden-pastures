@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('name', models.CharField(help_text='e.g. PayPal, Cash App, Chime', max_length=60)),
-                ('handle', models.CharField(help_text='e.g. $GoldenPastureBeef or your PayPal.me link', max_length=120)),
+                ('handle', models.CharField(help_text='e.g. $GoldenPasturesBeef or your PayPal.me link', max_length=120)),
                 ('instructions', models.TextField(blank=True, help_text="Shown to the customer at checkout under the handle, e.g. 'Send as Friends & Family'.")),
                 ('is_active', models.BooleanField(default=True, help_text='Untick to hide this option at checkout instantly.')),
                 ('sort_order', models.PositiveIntegerField(default=0)),
