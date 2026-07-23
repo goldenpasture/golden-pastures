@@ -144,7 +144,7 @@ if os.environ.get("EMAIL_HOST"):
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
-DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "orders@goldenpasturesbeef.com")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "goldenpasturesbeef@gmail.com")
 STORE_ADMIN_EMAIL = os.environ.get("STORE_ADMIN_EMAIL", DEFAULT_FROM_EMAIL)
 
 STORE_NAME = "Golden Pastures Beef"

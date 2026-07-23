@@ -146,7 +146,7 @@ class SiteSettings(models.Model):
     free_shipping_enabled = models.BooleanField(default=True)
     free_shipping_threshold = models.DecimalField(max_digits=8, decimal_places=2, default=Decimal("175.00"))
 
-    contact_email = models.EmailField(default="orders@goldenpasturesbeef.com")
+    contact_email = models.EmailField(default="goldenpasturesbeef@gmail.com")
     contact_phone = models.CharField(max_length=40, blank=True)
     contact_address = models.TextField(blank=True)
 
