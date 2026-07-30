@@ -119,9 +119,6 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
-# Railway's disk resets on every redeploy, so uploaded product photos and the
-# logo need to live on Cloudinary instead of local disk. When CLOUDINARY_URL
-# is set, everything uploaded through ImageFields goes there automatically.
 if os.environ.get("CLOUDINARY_URL"):
     STORAGES = {
         "default": {"BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage"},
@@ -132,6 +129,10 @@ else:
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
+
+# Legacy alias — django-cloudinary-storage's collectstatic override still
+# reads this directly instead of STORAGES.
+STATICFILES_STORAGE = STORAGES["staticfiles"]["BACKEND"]
 
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
