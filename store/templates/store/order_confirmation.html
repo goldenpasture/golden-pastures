@@ -14,8 +14,20 @@
     {% if order.payment_method.instructions %}
       <p class="muted-note">{{ order.payment_method.instructions }}</p>
     {% endif %}
-    <p class="muted-note">Once we confirm your payment has arrived, we'll email
-      you at {{ order.email }} and begin preparing your order for shipping.</p>
+
+    {% if order.payment_proof %}
+      <p class="muted-note">✓ Screenshot received — we'll confirm your payment shortly and
+        email you at {{ order.email }} once it's done.</p>
+    {% else %}
+      <form method="post" enctype="multipart/form-data" class="proof-upload-form">
+        {% csrf_token %}
+        <label for="{{ proof_form.payment_proof.id_for_label }}">Already paid? Upload a screenshot:</label>
+        {{ proof_form.payment_proof }}
+        <button type="submit" class="btn btn-primary btn-small">Upload Screenshot</button>
+      </form>
+      <p class="muted-note">Or skip this — once we confirm your payment has arrived, we'll
+        email you at {{ order.email }} and begin preparing your order for shipping.</p>
+    {% endif %}
   </div>
 
   <div class="order-recap">
@@ -26,6 +38,14 @@
       <span>${{ item.line_total }}</span>
     </div>
     {% endfor %}
+    <div class="summary-line">
+      <span>Subtotal</span>
+      <span>${{ order.subtotal }}</span>
+    </div>
+    <div class="summary-line">
+      <span>Shipping</span>
+      <span>{% if order.shipping_fee == 0 %}Free{% else %}${{ order.shipping_fee }}{% endif %}</span>
+    </div>
     <div class="summary-line summary-total">
       <span>Total</span>
       <span>${{ order.total }}</span>

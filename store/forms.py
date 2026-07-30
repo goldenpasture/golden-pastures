@@ -39,3 +39,9 @@ class CheckoutForm(forms.ModelForm):
             "zip_code": forms.TextInput(attrs={"placeholder": "ZIP code"}),
             "delivery_notes": forms.Textarea(attrs={"placeholder": "Delivery notes (optional)", "rows": 3}),
         }
+
+
+class PaymentProofForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = ["payment_proof"]

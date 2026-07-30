@@ -11,7 +11,7 @@
     {% for field in form %}
       {% if field.name == "announcement_enabled" or field.name == "free_shipping_enabled" %}
         <div class="checkbox-row">{{ field }}<label for="{{ field.id_for_label }}" style="margin:0;">{{ field.label }}</label></div>
-      {% elif field.name == "free_shipping_threshold" %}
+      {% elif field.name == "free_shipping_threshold" or field.name == "standard_shipping_fee" %}
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
       {% endif %}

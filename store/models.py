@@ -100,6 +100,11 @@ class Order(models.Model):
     payment_method = models.ForeignKey(PaymentMethod, on_delete=models.SET_NULL, null=True, related_name="orders")
     status = models.CharField(max_length=30, choices=STATUS_CHOICES, default=STATUS_AWAITING_PAYMENT)
 
+    payment_proof = models.ImageField(
+        upload_to="payment_proofs/", blank=True, null=True,
+        help_text="Screenshot the customer uploaded showing proof of payment.",
+    )
+
     subtotal = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
     shipping_fee = models.DecimalField(max_digits=8, decimal_places=2, default=Decimal("0.00"))
     total = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
@@ -145,6 +150,10 @@ class SiteSettings(models.Model):
     )
     free_shipping_enabled = models.BooleanField(default=True)
     free_shipping_threshold = models.DecimalField(max_digits=8, decimal_places=2, default=Decimal("175.00"))
+    standard_shipping_fee = models.DecimalField(
+        max_digits=8, decimal_places=2, default=Decimal("15.00"),
+        help_text="Flat fee charged at checkout when the order is below the free-shipping threshold.",
+    )
 
     contact_email = models.EmailField(default="goldenpasturesbeef@gmail.com")
     contact_phone = models.CharField(max_length=40, blank=True)
@@ -176,6 +185,12 @@ class SiteSettings(models.Model):
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
+
+    def shipping_fee_for(self, subtotal):
+        """Returns the shipping fee that applies to a given cart subtotal."""
+        if self.free_shipping_enabled and subtotal >= self.free_shipping_threshold:
+            return Decimal("0.00")
+        return self.standard_shipping_fee
 
 
 class AnnouncementMessage(models.Model):

@@ -48,9 +48,17 @@
         <span>${{ item.line_total }}</span>
       </div>
       {% endfor %}
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span>${{ cart.get_total_price }}</span>
+      </div>
+      <div class="summary-line">
+        <span>Shipping</span>
+        <span>{% if shipping_fee == 0 %}Free{% else %}${{ shipping_fee }}{% endif %}</span>
+      </div>
       <div class="summary-line summary-total">
         <span>Total</span>
-        <span>${{ cart.get_total_price }}</span>
+        <span>${{ order_total }}</span>
       </div>
     </aside>
 

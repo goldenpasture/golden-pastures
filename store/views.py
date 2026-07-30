@@ -6,7 +6,7 @@ from django.views.decorators.http import require_POST
 
 from .cart import Cart
 from .emails import send_order_received_email
-from .forms import CheckoutForm, ContactForm
+from .forms import CheckoutForm, ContactForm, PaymentProofForm
 from .models import Category, FAQItem, Order, OrderItem, Product, SiteSettings
 
 
@@ -72,12 +72,18 @@ def checkout(request):
         messages.info(request, "Your cart is empty — add something tasty first.")
         return redirect("store:home")
 
+    site_settings = SiteSettings.load()
+    subtotal = cart.get_total_price()
+    shipping_fee = site_settings.shipping_fee_for(subtotal)
+    order_total = subtotal + shipping_fee
+
     if request.method == "POST":
         form = CheckoutForm(request.POST)
         if form.is_valid():
             with transaction.atomic():
                 order = form.save(commit=False)
                 order.status = Order.STATUS_AWAITING_PAYMENT
+                order.shipping_fee = shipping_fee
                 order.save()
 
                 for item in cart:
@@ -96,12 +102,25 @@ def checkout(request):
     else:
         form = CheckoutForm()
 
-    return render(request, "store/checkout.html", {"form": form, "cart": cart})
+    return render(request, "store/checkout.html", {
+        "form": form,
+        "cart": cart,
+        "shipping_fee": shipping_fee,
+        "order_total": order_total,
+    })
 
 
 def order_confirmation(request, order_id):
     order = get_object_or_404(Order, pk=order_id)
-    return render(request, "store/order_confirmation.html", {"order": order})
+    if request.method == "POST":
+        proof_form = PaymentProofForm(request.POST, request.FILES, instance=order)
+        if proof_form.is_valid():
+            proof_form.save()
+            messages.success(request, "Screenshot received — we'll confirm your payment shortly.")
+            return redirect("store:order_confirmation", order_id=order.pk)
+    else:
+        proof_form = PaymentProofForm(instance=order)
+    return render(request, "store/order_confirmation.html", {"order": order, "proof_form": proof_form})
 
 
 def search(request):

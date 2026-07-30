@@ -48,6 +48,7 @@ class SiteSettingsForm(forms.ModelForm):
         model = SiteSettings
         fields = [
             "announcement_enabled", "free_shipping_enabled", "free_shipping_threshold",
+            "standard_shipping_fee",
             "contact_email", "contact_phone", "contact_address",
             "company_about", "services_content",
         ]
