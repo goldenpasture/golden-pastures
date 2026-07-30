@@ -23,6 +23,18 @@ def home(request):
         "products": products,
         "active_category": category_slug,
     }
+
+    # Only show the extra homepage sections when browsing "All" (no filter active),
+    # so a filtered view stays focused on just that category's grid.
+    if not category_slug:
+        context["featured_products"] = Product.objects.filter(
+            is_active=True, is_featured=True
+        ).select_related("category")[:8]
+
+        context["recent_products"] = Product.objects.filter(
+            is_active=True
+        ).select_related("category").order_by("-created_at")[:8]
+
     return render(request, "store/home.html", context)
 
 

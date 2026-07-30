@@ -11,7 +11,36 @@
   </div>
 </section>
 
+{% if featured_products %}
+<section class="wrap">
+  <div class="section-heading">
+    <h2>Featured Picks</h2>
+  </div>
+  <div class="shelf-row">
+    {% for product in featured_products %}
+      {% include "store/includes/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if recent_products %}
+<section class="wrap">
+  <div class="section-heading">
+    <h2>Recently Added</h2>
+  </div>
+  <div class="shelf-row">
+    {% for product in recent_products %}
+      {% include "store/includes/product_card.html" %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="wrap" id="shop">
+  <div class="section-heading">
+    <h2>Shop All</h2>
+  </div>
   <div class="category-bar">
     <a href="{% url 'store:home' %}" class="chip {% if not active_category %}chip-active{% endif %}">All</a>
     {% for category in categories %}
@@ -21,36 +50,7 @@
 
   <div class="product-grid">
     {% for product in products %}
-    <article class="product-card">
-      <a href="{{ product.get_absolute_url }}" class="product-image">
-        {% if product.image %}
-          <img src="{{ product.image.url }}" alt="{{ product.name }}">
-        {% else %}
-          <div class="product-image-placeholder"></div>
-        {% endif %}
-        {% if not product.in_stock %}<span class="badge badge-out">Sold out</span>{% endif %}
-        {% if product.is_on_sale %}<span class="badge badge-sale">Sale</span>{% endif %}
-      </a>
-      <div class="product-info">
-        <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
-        <div class="price-row">
-          {% if product.is_on_sale %}
-            <span class="price-old">${{ product.compare_at_price }}</span>
-          {% endif %}
-          <span class="price">${{ product.price }}</span>
-        </div>
-        {% if product.in_stock %}
-        <form action="{% url 'store:cart_add' product.id %}" method="post">
-          {% csrf_token %}
-          <input type="hidden" name="quantity" value="1">
-          <input type="hidden" name="next" value="{{ request.path }}">
-          <button type="submit" class="btn btn-outline btn-small">Add to Cart</button>
-        </form>
-        {% else %}
-        <button class="btn btn-outline btn-small" disabled>Sold Out</button>
-        {% endif %}
-      </div>
-    </article>
+      {% include "store/includes/product_card.html" %}
     {% empty %}
     <p class="empty-note">No products available right now — check back soon.</p>
     {% endfor %}

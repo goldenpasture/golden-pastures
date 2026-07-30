@@ -11,35 +11,37 @@
   {% if cart.is_empty %}
     <p class="empty-note">Your cart is empty. <a href="{% url 'store:home' %}" class="link-underline">Browse products</a>.</p>
   {% else %}
-  <table class="cart-table">
-    <thead>
-      <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
-    </thead>
-    <tbody>
-      {% for item in cart %}
-      <tr>
-        <td class="cart-product-cell">
-          {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
-          <span>{{ item.product.name }}</span>
-        </td>
-        <td>${{ item.price }}</td>
-        <td>
-          <form action="{% url 'store:cart_update' item.product.id %}" method="post" class="qty-form">
-            {% csrf_token %}
-            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" onchange="this.form.submit()">
-          </form>
-        </td>
-        <td>${{ item.line_total }}</td>
-        <td>
-          <form action="{% url 'store:cart_remove' item.product.id %}" method="post">
-            {% csrf_token %}
-            <button type="submit" class="link-remove">Remove</button>
-          </form>
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <div class="cart-table-wrap">
+    <table class="cart-table">
+      <thead>
+        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in cart %}
+        <tr>
+          <td class="cart-product-cell">
+            {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
+            <span>{{ item.product.name }}</span>
+          </td>
+          <td>${{ item.price }}</td>
+          <td>
+            <form action="{% url 'store:cart_update' item.product.id %}" method="post" class="qty-form">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" onchange="this.form.submit()">
+            </form>
+          </td>
+          <td>${{ item.line_total }}</td>
+          <td>
+            <form action="{% url 'store:cart_remove' item.product.id %}" method="post">
+              {% csrf_token %}
+              <button type="submit" class="link-remove">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
   <div class="cart-summary">
     <div class="cart-total-row">
@@ -51,4 +53,5 @@
   </div>
   {% endif %}
 </section>
+{% block footer %}{% endblock %}
 {% endblock %}
