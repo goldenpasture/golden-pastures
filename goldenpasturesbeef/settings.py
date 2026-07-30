@@ -34,17 +34,16 @@ CSRF_TRUSTED_ORIGINS = [
     if o.strip()
 ]
 
-# ---------------------------------------------------------------------------
-# Applications
-# ---------------------------------------------------------------------------
+
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "django.contrib.staticfiles",   # now comes first
     "cloudinary_storage",
-    "django.contrib.staticfiles",
     "cloudinary",
     "store",
     "dashboard",
