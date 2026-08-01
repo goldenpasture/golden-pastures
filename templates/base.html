@@ -60,7 +60,7 @@ window.smartsupp||(function(d) {
       </button>
       <a href="{% url 'store:cart_detail' %}" class="icon-btn cart-link" aria-label="Cart">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
-        <span class="cart-count">{{ cart_item_count }}</span>
+        {% if cart_item_count %}<span class="cart-count">{{ cart_item_count }}</span>{% endif %}
       </a>
     </div>
   </div>
@@ -79,7 +79,7 @@ window.smartsupp||(function(d) {
   <a href="{% url 'store:home' %}">Home</a>
   <a href="{% url 'store:our_company' %}">Our Company</a>
   <a href="{% url 'store:home' %}">Meats</a>
-  <a href="{% url 'store:services' %}">Services and Cutting</a>
+  <!-- <a href="{% url 'store:services' %}">Services and Cutting</a> -->
   <a href="{% url 'store:contact' %}">Info &amp; Contact</a>
   <a href="{% url 'store:faq' %}">FAQ</a>
 </nav>

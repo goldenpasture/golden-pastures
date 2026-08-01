@@ -95,7 +95,7 @@ def checkout(request):
         if form.is_valid():
             with transaction.atomic():
                 order = form.save(commit=False)
-                order.status = Order.STATUS_AWAITING_PAYMENT
+                order.status = Order.STATUS_NO_PROOF
                 order.shipping_fee = shipping_fee
                 order.save()
 
@@ -129,6 +129,8 @@ def order_confirmation(request, order_id):
         proof_form = PaymentProofForm(request.POST, request.FILES, instance=order)
         if proof_form.is_valid():
             proof_form.save()
+            order.status = Order.STATUS_AWAITING_PAYMENT
+            order.save(update_fields=["status"])
             send_payment_proof_uploaded_email(order)
             messages.success(request, "Screenshot received — we'll confirm your payment shortly.")
             return redirect("store:order_confirmation", order_id=order.pk)

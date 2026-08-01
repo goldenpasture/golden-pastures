@@ -73,6 +73,7 @@ class PaymentMethod(models.Model):
 
 
 class Order(models.Model):
+    STATUS_NO_PROOF = "no_proof"
     STATUS_AWAITING_PAYMENT = "awaiting_payment"
     STATUS_PAYMENT_CONFIRMED = "payment_confirmed"
     STATUS_SHIPPED = "shipped"
@@ -80,6 +81,7 @@ class Order(models.Model):
     STATUS_CANCELLED = "cancelled"
 
     STATUS_CHOICES = [
+        (STATUS_NO_PROOF, "No payment proof yet"),
         (STATUS_AWAITING_PAYMENT, "Awaiting payment confirmation"),
         (STATUS_PAYMENT_CONFIRMED, "Payment confirmed"),
         (STATUS_SHIPPED, "Shipped"),
@@ -98,7 +100,7 @@ class Order(models.Model):
     delivery_notes = models.TextField(blank=True)
 
     payment_method = models.ForeignKey(PaymentMethod, on_delete=models.SET_NULL, null=True, related_name="orders")
-    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default=STATUS_AWAITING_PAYMENT)
+    status = models.CharField(max_length=30, choices=STATUS_CHOICES, default=STATUS_NO_PROOF)
 
     payment_proof = models.ImageField(
         upload_to="payment_proofs/", blank=True, null=True,

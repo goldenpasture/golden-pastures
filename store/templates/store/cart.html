@@ -11,36 +11,33 @@
   {% if cart.is_empty %}
     <p class="empty-note">Your cart is empty. <a href="{% url 'store:home' %}" class="link-underline">Browse products</a>.</p>
   {% else %}
-  <div class="cart-table-wrap">
-    <table class="cart-table">
-      <thead>
-        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
-      </thead>
-      <tbody>
-        {% for item in cart %}
-        <tr>
-          <td class="cart-product-cell">
-            {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
-            <span>{{ item.product.name }}</span>
-          </td>
-          <td>${{ item.price }}</td>
-          <td>
-            <form action="{% url 'store:cart_update' item.product.id %}" method="post" class="qty-form">
-              {% csrf_token %}
-              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" onchange="this.form.submit()">
-            </form>
-          </td>
-          <td>${{ item.line_total }}</td>
-          <td>
-            <form action="{% url 'store:cart_remove' item.product.id %}" method="post">
-              {% csrf_token %}
-              <button type="submit" class="link-remove">Remove</button>
-            </form>
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <div class="cart-items">
+    {% for item in cart %}
+    <div class="cart-item">
+      <div class="cart-item-media">
+        {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% endif %}
+      </div>
+      <div class="cart-item-info">
+        <h3>{{ item.product.name }}</h3>
+        <p class="cart-item-price">${{ item.price }} each</p>
+        <div class="cart-item-controls">
+          <form action="{% url 'store:cart_update' item.product.id %}" method="post" class="qty-stepper-form">
+            {% csrf_token %}
+            <div class="qty-stepper">
+              <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" class="qty-btn" {% if item.quantity <= 1 %}disabled{% endif %} aria-label="Decrease quantity">−</button>
+              <span class="qty-value">{{ item.quantity }}</span>
+              <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" class="qty-btn" aria-label="Increase quantity">+</button>
+            </div>
+          </form>
+          <form action="{% url 'store:cart_remove' item.product.id %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="link-remove">Remove</button>
+          </form>
+        </div>
+      </div>
+      <div class="cart-item-total">${{ item.line_total }}</div>
+    </div>
+    {% endfor %}
   </div>
 
   <div class="cart-summary">
