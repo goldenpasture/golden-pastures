@@ -52,13 +52,13 @@
   <p>Method: <strong>{{ order.payment_method.name|default:"—" }}</strong></p>
   {% if order.payment_method %}<p>Handle: {{ order.payment_method.handle }}</p>{% endif %}
   {% if order.payment_proof %}
-    <p style="margin-top:12px;"><strong>Payment screenshot:</strong></p>
-    <a href="{{ order.payment_proof.url }}" target="_blank" rel="noopener">
-      <img src="{{ order.payment_proof.url }}" alt="Payment screenshot"
-           style="max-width:280px;border:1px solid #333;border-radius:4px;margin-top:6px;">
-    </a>
+  <p style="margin-top:12px;"><strong>Payment screenshot:</strong></p>
+  <a href="{{ order.payment_proof.url }}" target="_blank" rel="noopener">
+    <img src="{{ order.payment_proof.url }}" alt="Payment screenshot"
+         style="max-width:280px;border:1px solid #333;border-radius:4px;margin-top:6px;">
+  </a>
   {% else %}
-    <p style="color:var(--dash-muted);margin-top:12px;">No screenshot uploaded yet.</p>
+    <p style="color:#B4462E;font-weight:600;margin-top:12px;">⚠ No screenshot uploaded — treat as unpaid.</p>
   {% endif %}
 </div>
 {% endblock %}

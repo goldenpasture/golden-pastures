@@ -19,14 +19,17 @@
       <p class="muted-note">✓ Screenshot received — we'll confirm your payment shortly and
         email you at {{ order.email }} once it's done.</p>
     {% else %}
+      <div class="proof-warning">
+        <strong>⚠ A screenshot is required</strong>
+        <p>We cannot confirm your payment without proof. Orders left without a
+          screenshot will not be treated as paid and will not be shipped.</p>
+      </div>
       <form method="post" enctype="multipart/form-data" class="proof-upload-form">
         {% csrf_token %}
-        <label for="{{ proof_form.payment_proof.id_for_label }}">Already paid? Upload a screenshot:</label>
+        <label for="{{ proof_form.payment_proof.id_for_label }}">Upload your payment screenshot:</label>
         {{ proof_form.payment_proof }}
         <button type="submit" class="btn btn-primary btn-small">Upload Screenshot</button>
       </form>
-      <p class="muted-note">Or skip this — once we confirm your payment has arrived, we'll
-        email you at {{ order.email }} and begin preparing your order for shipping.</p>
     {% endif %}
   </div>
 
@@ -52,7 +55,22 @@
     </div>
   </div>
 
-  <a href="{% url 'store:home' %}" class="btn btn-outline">Continue Shopping</a>
+  <a href="{% url 'store:home' %}" class="btn btn-outline" id="continueShoppingLink">Continue Shopping</a>
 </section>
-{% block footer %}{% endblock %}
+
+{% if not order.payment_proof %}
+<script>
+(function () {
+  var link = document.getElementById("continueShoppingLink");
+  link.addEventListener("click", function (e) {
+    var ok = confirm(
+      "You haven't uploaded a payment screenshot yet.\n\n" +
+      "Without it, we have no proof of payment and your order will NOT be confirmed or shipped.\n\n" +
+      "Leave this page anyway?"
+    );
+    if (!ok) { e.preventDefault(); }
+  });
+})();
+</script>
+{% endif %}
 {% endblock %}

@@ -1,0 +1,6 @@
+{{ order.full_name }} just uploaded a payment screenshot for order #{{ order.pk }}.
+
+Order total: ${{ order.total }}
+Payment method: {{ order.payment_method.name }}
+
+Check the screenshot and confirm payment from your dashboard's Order #{{ order.pk }} page.

@@ -5,7 +5,10 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .cart import Cart
-from .emails import send_order_received_email
+from .emails import (
+    send_contact_message_email, send_order_received_email,
+    send_payment_proof_uploaded_email,
+)
 from .forms import CheckoutForm, ContactForm, PaymentProofForm
 from .models import Category, FAQItem, Order, OrderItem, Product, SiteSettings
 
@@ -24,8 +27,6 @@ def home(request):
         "active_category": category_slug,
     }
 
-    # Only show the extra homepage sections when browsing "All" (no filter active),
-    # so a filtered view stays focused on just that category's grid.
     if not category_slug:
         context["featured_products"] = Product.objects.filter(
             is_active=True, is_featured=True
@@ -128,6 +129,7 @@ def order_confirmation(request, order_id):
         proof_form = PaymentProofForm(request.POST, request.FILES, instance=order)
         if proof_form.is_valid():
             proof_form.save()
+            send_payment_proof_uploaded_email(order)
             messages.success(request, "Screenshot received — we'll confirm your payment shortly.")
             return redirect("store:order_confirmation", order_id=order.pk)
     else:
@@ -163,7 +165,8 @@ def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
         if form.is_valid():
-            form.save()
+            contact_message = form.save()
+            send_contact_message_email(contact_message)
             messages.success(request, "Your message has been sent. We'll get back to you soon.")
             return redirect("store:contact")
     else:

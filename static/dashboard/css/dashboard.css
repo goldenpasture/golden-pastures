@@ -143,6 +143,17 @@ body.dashboard-body {
 .dash-pill {
   display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
 }
+
+.proof-indicator {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.proof-yes { background: rgba(46, 130, 70, 0.15); color: #2E8246; }
+.proof-no { background: rgba(180, 70, 46, 0.15); color: #B4462E; }
 .pill-awaiting_payment { background: #F4E3C5; color: #7A5A15; }
 .pill-payment_confirmed { background: #D9EAD9; color: #2B5C34; }
 .pill-shipped { background: #D6E4F0; color: #204A6E; }
@@ -362,3 +373,4 @@ body.dashboard-body {
 @media (max-width: 480px) {
   .dash-stats { grid-template-columns: 1fr; }
 }
+

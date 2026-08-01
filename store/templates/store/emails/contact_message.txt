@@ -1,0 +1,10 @@
+You've received a new message via the Info & Contact page.
+
+From: {{ contact_message.name }} <{{ contact_message.email }}>
+Sent: {{ contact_message.created_at }}
+
+Message:
+{{ contact_message.message }}
+
+---
+Reply directly to {{ contact_message.email }}, or mark this resolved in your dashboard's Contact Inbox.

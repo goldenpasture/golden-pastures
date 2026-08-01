@@ -15,6 +15,9 @@ python manage.py createsuperuser      # create your own admin login
 python manage.py seed_store           # loads sample products so the site isn't empty
 python manage.py runserver
 ```
+git add .
+git commit -m "wire up contact email, payment proof warnings, and order proof indicator"
+git push origin main
 
 Open `http://127.0.0.1:8000/` in your browser. You should see the store.
 Open `http://127.0.0.1:8000/manage/` to log in with the superuser you just
