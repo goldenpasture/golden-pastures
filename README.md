@@ -19,6 +19,9 @@ git add .
 git commit -m "wire up contact email, payment proof warnings, and order proof indicator"
 git push origin main
 
+railway login
+railway link
+
 Open `http://127.0.0.1:8000/` in your browser. You should see the store.
 Open `http://127.0.0.1:8000/manage/` to log in with the superuser you just
 created — that's your **custom admin dashboard**: products, categories,
