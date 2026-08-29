@@ -3,7 +3,7 @@ from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
-
+from urllib.parse import quote
 from .cart import Cart
 from .emails import (
     send_contact_message_email, send_order_received_email,
@@ -90,6 +90,14 @@ def checkout(request):
     shipping_fee = site_settings.shipping_fee_for(subtotal)
     order_total = subtotal + shipping_fee
 
+    whatsapp_link = ""
+    if site_settings.support_whatsapp:
+        lines = ["Hi, I'd like to order:"]
+        for item in cart:
+            lines.append(f"- {item['quantity']} x {item['product'].name}")
+        lines.append(f"Total: ${order_total}")
+        whatsapp_link = f"https://wa.me/{site_settings.support_whatsapp}?text={quote(chr(10).join(lines))}"
+
     if request.method == "POST":
         form = CheckoutForm(request.POST)
         if form.is_valid():
@@ -115,17 +123,24 @@ def checkout(request):
     return render(request, "store/checkout.html", {
         "form": form, "cart": cart,
         "shipping_fee": shipping_fee, "order_total": order_total,
+        "whatsapp_link": whatsapp_link,
     })
 
 
 def order_confirmation(request, order_id):
     order = get_object_or_404(Order, pk=order_id)
+    site_settings = SiteSettings.load()
+
+    whatsapp_link = ""
+    if site_settings.support_whatsapp:
+        message = f"Hi, I'd like to pay for order #{order.pk} — total ${order.total}"
+        whatsapp_link = f"https://wa.me/{site_settings.support_whatsapp}?text={quote(message)}"
+
     return render(request, "store/order_confirmation.html", {
         "order": order,
-        "settings_obj": SiteSettings.load(),
+        "settings_obj": site_settings,
+        "whatsapp_link": whatsapp_link,
     })
-
-
 def search(request):
     query = request.GET.get("q", "").strip()
     products = Product.objects.none()

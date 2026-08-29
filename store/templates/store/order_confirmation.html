@@ -13,10 +13,8 @@
     <p>Please mention your order number <strong>#{{ order.pk }}</strong> when you reach out.</p>
 
     <div class="support-contact-options">
-      {% if settings_obj.support_whatsapp %}
-      <a class="btn btn-primary" href="https://wa.me/{{ settings_obj.support_whatsapp }}?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20order%20%23{{ order.pk }}">
-        Chat on WhatsApp
-      </a>
+      {% if whatsapp_link %}
+      <a class="btn btn-primary" href="{{ whatsapp_link }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
       {% endif %}
       {% if settings_obj.contact_phone %}
       <a class="btn btn-outline" href="tel:{{ settings_obj.contact_phone }}">Call {{ settings_obj.contact_phone }}</a>
@@ -28,7 +26,6 @@
       {% endif %}
     </div>
   </div>
-
   <div class="order-recap">
     <h2>Order Summary</h2>
     {% for item in order.items.all %}

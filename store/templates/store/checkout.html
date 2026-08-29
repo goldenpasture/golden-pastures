@@ -25,11 +25,16 @@
       <div class="form-row">{{ form.delivery_notes }}</div>
 
       <h2 class="form-section-title">Payment</h2>
-      <p class="muted-note">
-        After you place your order, we'll reach out with instructions to complete payment.
-      </p>
+      {% if whatsapp_link %}
+      <p class="muted-note">Click below to chat with us on WhatsApp — your order details will already be filled in.</p>
+      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn-primary btn-full whatsapp-link">
+        Chat on WhatsApp to Pay
+      </a>
+      {% else %}
+      <p class="muted-note">After you place your order, we'll reach out with instructions to complete payment.</p>
+      {% endif %}
 
-      <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+      <button type="submit" class="btn btn-outline btn-full" style="margin-top:14px;">Place Order</button>
     </form>
 
     <aside class="order-summary">
