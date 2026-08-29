@@ -24,18 +24,10 @@
       </div>
       <div class="form-row">{{ form.delivery_notes }}</div>
 
-      <h2 class="form-section-title">Payment Method</h2>
-      <p class="muted-note">Select how you'd like to pay. You'll see the exact
-        details to send payment to on the next screen.</p>
-      <div class="payment-options">
-        {% for choice in form.payment_method %}
-          <label class="payment-option">
-            {{ choice.tag }}
-            <span>{{ choice.choice_label }}</span>
-          </label>
-        {% endfor %}
-      </div>
-      {% if form.payment_method.errors %}<p class="field-error">Please choose a payment method.</p>{% endif %}
+      <h2 class="form-section-title">Payment</h2>
+      <p class="muted-note">
+        After you place your order, we'll reach out with instructions to complete payment.
+      </p>
 
       <button type="submit" class="btn btn-primary btn-full">Place Order</button>
     </form>

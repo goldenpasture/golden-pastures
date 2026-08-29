@@ -49,7 +49,7 @@ class SiteSettingsForm(forms.ModelForm):
         fields = [
             "announcement_enabled", "free_shipping_enabled", "free_shipping_threshold",
             "standard_shipping_fee",
-            "contact_email", "contact_phone", "contact_address",
+            "contact_email", "contact_phone", "contact_address", "support_whatsapp",
             "company_about", "services_content",
         ]
         widgets = {

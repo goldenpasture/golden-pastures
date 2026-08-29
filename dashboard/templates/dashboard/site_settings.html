@@ -19,7 +19,7 @@
 
     <h2>Contact Info</h2>
     {% for field in form %}
-      {% if field.name == "contact_email" or field.name == "contact_phone" or field.name == "contact_address" %}
+      {% if field.name == "contact_email" or field.name == "contact_phone" or field.name == "contact_address" or field.name == "support_whatsapp" %}
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
       {% endif %}

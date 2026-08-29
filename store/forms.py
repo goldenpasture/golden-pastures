@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import ContactMessage, Order, PaymentMethod
+from .models import ContactMessage, Order
 
 
 class ContactForm(forms.ModelForm):
@@ -15,18 +15,12 @@ class ContactForm(forms.ModelForm):
 
 
 class CheckoutForm(forms.ModelForm):
-    payment_method = forms.ModelChoiceField(
-        queryset=PaymentMethod.objects.filter(is_active=True),
-        empty_label=None,
-        widget=forms.RadioSelect,
-    )
-
     class Meta:
         model = Order
         fields = [
             "full_name", "email", "phone",
             "address_line1", "address_line2", "city", "state", "zip_code",
-            "delivery_notes", "payment_method",
+            "delivery_notes",
         ]
         widgets = {
             "full_name": forms.TextInput(attrs={"placeholder": "Full name"}),
@@ -39,9 +33,3 @@ class CheckoutForm(forms.ModelForm):
             "zip_code": forms.TextInput(attrs={"placeholder": "ZIP code"}),
             "delivery_notes": forms.Textarea(attrs={"placeholder": "Delivery notes (optional)", "rows": 3}),
         }
-
-
-class PaymentProofForm(forms.ModelForm):
-    class Meta:
-        model = Order
-        fields = ["payment_proof"]

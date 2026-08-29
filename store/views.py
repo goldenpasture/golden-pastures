@@ -98,14 +98,11 @@ def checkout(request):
                 order.status = Order.STATUS_NO_PROOF
                 order.shipping_fee = shipping_fee
                 order.save()
-
                 for item in cart:
                     OrderItem.objects.create(
-                        order=order,
-                        product=item["product"],
+                        order=order, product=item["product"],
                         product_name=item["product"].name,
-                        unit_price=item["price"],
-                        quantity=item["quantity"],
+                        unit_price=item["price"], quantity=item["quantity"],
                     )
                 order.recalculate_total()
 
@@ -116,27 +113,17 @@ def checkout(request):
         form = CheckoutForm()
 
     return render(request, "store/checkout.html", {
-        "form": form,
-        "cart": cart,
-        "shipping_fee": shipping_fee,
-        "order_total": order_total,
+        "form": form, "cart": cart,
+        "shipping_fee": shipping_fee, "order_total": order_total,
     })
 
 
 def order_confirmation(request, order_id):
     order = get_object_or_404(Order, pk=order_id)
-    if request.method == "POST":
-        proof_form = PaymentProofForm(request.POST, request.FILES, instance=order)
-        if proof_form.is_valid():
-            proof_form.save()
-            order.status = Order.STATUS_AWAITING_PAYMENT
-            order.save(update_fields=["status"])
-            send_payment_proof_uploaded_email(order)
-            messages.success(request, "Screenshot received — we'll confirm your payment shortly.")
-            return redirect("store:order_confirmation", order_id=order.pk)
-    else:
-        proof_form = PaymentProofForm(instance=order)
-    return render(request, "store/order_confirmation.html", {"order": order, "proof_form": proof_form})
+    return render(request, "store/order_confirmation.html", {
+        "order": order,
+        "settings_obj": SiteSettings.load(),
+    })
 
 
 def search(request):

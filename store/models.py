@@ -157,9 +157,14 @@ class SiteSettings(models.Model):
         help_text="Flat fee charged at checkout when the order is below the free-shipping threshold.",
     )
 
+
     contact_email = models.EmailField(default="goldenpasturesbeef@gmail.com")
     contact_phone = models.CharField(max_length=40, blank=True)
     contact_address = models.TextField(blank=True)
+    support_whatsapp = models.CharField(
+        max_length=32, blank=True,
+        help_text="Digits only with country code, e.g. 1 202 555 0123 (no + or spaces).",
+    )
 
     company_about = models.TextField(
         blank=True, help_text="Shown on the 'Our Company' page.",

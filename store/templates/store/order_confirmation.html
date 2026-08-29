@@ -5,32 +5,28 @@
 <section class="wrap confirmation-page">
   <p class="eyebrow">Order #{{ order.pk }}</p>
   <h1>Thank you, {{ order.full_name }}.</h1>
-  <p class="confirmation-lead">Your order has been received and is awaiting payment confirmation.</p>
+  <p class="confirmation-lead">Your order has been received. To complete payment, please reach out to us below.</p>
 
   <div class="payment-instructions">
     <h2>Complete your payment</h2>
-    <p>Send <strong>${{ order.total }}</strong> via <strong>{{ order.payment_method.name }}</strong> to:</p>
-    <p class="payment-handle">{{ order.payment_method.handle }}</p>
-    {% if order.payment_method.instructions %}
-      <p class="muted-note">{{ order.payment_method.instructions }}</p>
-    {% endif %}
+    <p>Total due: <strong>${{ order.total }}</strong></p>
+    <p>Please mention your order number <strong>#{{ order.pk }}</strong> when you reach out.</p>
 
-    {% if order.payment_proof %}
-      <p class="muted-note">✓ Screenshot received — we'll confirm your payment shortly and
-        email you at {{ order.email }} once it's done.</p>
-    {% else %}
-      <div class="proof-warning">
-        <strong>⚠ A screenshot is required</strong>
-        <p>We cannot confirm your payment without proof. Orders left without a
-          screenshot will not be treated as paid and will not be shipped.</p>
-      </div>
-      <form method="post" enctype="multipart/form-data" class="proof-upload-form">
-        {% csrf_token %}
-        <label for="{{ proof_form.payment_proof.id_for_label }}">Upload your payment screenshot:</label>
-        {{ proof_form.payment_proof }}
-        <button type="submit" class="btn btn-primary btn-small">Upload Screenshot</button>
-      </form>
-    {% endif %}
+    <div class="support-contact-options">
+      {% if settings_obj.support_whatsapp %}
+      <a class="btn btn-primary" href="https://wa.me/{{ settings_obj.support_whatsapp }}?text=Hi%2C%20I%27d%20like%20to%20pay%20for%20order%20%23{{ order.pk }}">
+        Chat on WhatsApp
+      </a>
+      {% endif %}
+      {% if settings_obj.contact_phone %}
+      <a class="btn btn-outline" href="tel:{{ settings_obj.contact_phone }}">Call {{ settings_obj.contact_phone }}</a>
+      {% endif %}
+      {% if settings_obj.contact_email %}
+      <a class="btn btn-outline" href="mailto:{{ settings_obj.contact_email }}?subject=Payment%20for%20Order%20%23{{ order.pk }}">
+        Email {{ settings_obj.contact_email }}
+      </a>
+      {% endif %}
+    </div>
   </div>
 
   <div class="order-recap">
@@ -55,23 +51,7 @@
     </div>
   </div>
 
-  <a href="{% url 'store:home' %}" class="btn btn-outline" id="continueShoppingLink">Continue Shopping</a>
+  <a href="{% url 'store:home' %}" class="btn btn-outline">Continue Shopping</a>
 </section>
-
-{% if not order.payment_proof %}
-<script>
-(function () {
-  var link = document.getElementById("continueShoppingLink");
-  link.addEventListener("click", function (e) {
-    var ok = confirm(
-      "You haven't uploaded a payment screenshot yet.\n\n" +
-      "Without it, we have no proof of payment and your order will NOT be confirmed or shipped.\n\n" +
-      "Leave this page anyway?"
-    );
-    if (!ok) { e.preventDefault(); }
-  });
-})();
-</script>
-{% endif %}
 {% block footer %}{% endblock %}
 {% endblock %}
