@@ -7,9 +7,9 @@ from django.views.decorators.http import require_POST
 from .cart import Cart
 from .emails import (
     send_contact_message_email, send_order_received_email,
-    send_payment_proof_uploaded_email,
+   
 )
-from .forms import CheckoutForm, ContactForm, PaymentProofForm
+from .forms import CheckoutForm, ContactForm
 from .models import Category, FAQItem, Order, OrderItem, Product, SiteSettings
 
 
