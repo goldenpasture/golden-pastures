@@ -16,9 +16,9 @@
       {% if whatsapp_link %}
       <a class="btn btn-primary" href="{{ whatsapp_link }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
       {% endif %}
-      {% if settings_obj.contact_phone %}
+      <!-- {% if settings_obj.contact_phone %}
       <a class="btn btn-outline" href="tel:{{ settings_obj.contact_phone }}">Call {{ settings_obj.contact_phone }}</a>
-      {% endif %}
+      {% endif %} -->
       {% if settings_obj.contact_email %}
       <a class="btn btn-outline" href="mailto:{{ settings_obj.contact_email }}?subject=Payment%20for%20Order%20%23{{ order.pk }}">
         Email {{ settings_obj.contact_email }}
