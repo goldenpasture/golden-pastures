@@ -20,7 +20,7 @@ ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
         "ALLOWED_HOSTS",
-        "localhost,127.0.0.1,goldenpasturesbeef.com,www.goldenpasturesbeef.com,.up.railway.app",
+        "localhost,127.0.0.1,goldenpasturesbeef.com,www.goldenpasturesbeef.com,golden-pastures.hcode.site",
     ).split(",")
     if h.strip()
 ]
@@ -29,7 +29,7 @@ CSRF_TRUSTED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
         "CSRF_TRUSTED_ORIGINS",
-        "https://goldenpasturesbeef.com,https://www.goldenpasturesbeef.com,https://*.up.railway.app",
+        "https://goldenpasturesbeef.com,https://www.goldenpasturesbeef.com,https://golden-pastures.hcode.site",
     ).split(",")
     if o.strip()
 ]
