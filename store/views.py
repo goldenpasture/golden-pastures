@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.db import transaction
 from django.db.models import Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from urllib.parse import quote
@@ -116,6 +117,7 @@ def checkout(request):
 
             send_order_received_email(order)
             cart.clear()
+            request.session["my_orders"] = request.session.get("my_orders", []) + [order.pk]
             return redirect("store:order_confirmation", order_id=order.pk)
     else:
         form = CheckoutForm()
@@ -128,19 +130,12 @@ def checkout(request):
 
 
 def order_confirmation(request, order_id):
+    if order_id not in request.session.get("my_orders", []) and not request.user.is_staff:
+        raise Http404
     order = get_object_or_404(Order, pk=order_id)
-    site_settings = SiteSettings.load()
+    return render(request, "store/order_confirmation.html", {"order": order})
 
-    whatsapp_link = ""
-    if site_settings.support_whatsapp:
-        message = f"Hi, I'd like to pay for order #{order.pk} — total ${order.total}"
-        whatsapp_link = f"https://wa.me/{site_settings.support_whatsapp}?text={quote(message)}"
 
-    return render(request, "store/order_confirmation.html", {
-        "order": order,
-        "settings_obj": site_settings,
-        "whatsapp_link": whatsapp_link,
-    })
 def search(request):
     query = request.GET.get("q", "").strip()
     products = Product.objects.none()
